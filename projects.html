@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects | IoT Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#050814;
+color:#e5e7eb;
+cursor:none;
+
+/* smooth Apple fade */
+opacity:0;
+transform:scale(1.01);
+transition:0.5s ease;
+}
+
+body.loaded{
+opacity:1;
+transform:scale(1);
+}
+
+/* BACKGROUND */
+#particles-js{
+position:fixed;
+inset:0;
+z-index:-1;
+background: radial-gradient(circle,#0b1024,#050814,#02030a);
+}
+
+/* NAV (APPLE GLASS) */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 10%;
+margin:10px 10%;
+position:sticky;
+top:10px;
+z-index:1000;
+
+background:rgba(255, 255, 255, 0.132);
+backdrop-filter:blur(35px);
+-webkit-backdrop-filter:blur(35px);
+
+border:1px solid rgba(255,255,255,0.04);
+border-radius:16px;
+}
+
+nav h1{
+font-size:16px;
+font-weight:600;
+}
+
+nav a{
+color:#9ca3af;
+text-decoration:none;
+margin-left:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:white;
+}
+
+nav a.active{
+color:white;
+border-bottom:2px solid #7dd3fc;
+padding-bottom:2px;
+}
+
+/* SECTION */
+section{
+padding:80px 10% 40px;
+}
+
+/* PAGE TITLE */
+h2{
+font-size:28px;
+margin-bottom:20px;
+}
+
+/* CARD STYLE (APPLE FLOAT) */
+.card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:20px;
+border-radius:14px;
+margin-bottom:18px;
+transition:0.3s ease;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#7dd3fc;
+box-shadow:0 10px 30px rgba(125,211,252,0.1);
+}
+
+/* LINK */
+a.project-link{
+text-decoration:none;
+color:inherit;
+display:block;
+}
+
+/* CURSOR */
+.cursor{
+width:10px;
+height:10px;
+border-radius:50%;
+background:white;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 10px white,0 0 20px #7dd3fc;
+z-index:9999;
+}
+
+.cursor-trail{
+width:35px;
+height:35px;
+border-radius:50%;
+border:2px solid #7dd3fc;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+opacity:0.6;
+z-index:9998;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<!-- NAV -->
+<nav>
+<h1>Jeevithan</h1>
+<div>
+<a href="index.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html" class="active">Projects</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+
+<!-- PROJECTS -->
+<section>
+
+<h2>Projects</h2>
+
+<!-- PROJECT 1 -->
+<a href="project-select.html" class="project-link">
+  <div class="card">
+    <h3>Arduino Car Project</h3>
+    <p>Click to choose Bluetooth Car or WiFi Car system.</p>
+  </div>
+</a>
+
+<!-- PROJECT 2 -->
+<div class="card">
+  <h3>Smart Irrigation System</h3>
+  <p>Automatic water control using sensors and IoT technology.</p>
+</div>
+
+<!-- PROJECT 3 -->
+<div class="card">
+  <h3>School Bell Automation</h3>
+  <p>Time-based automatic school bell system.</p>
+</div>
+
+</section>
+
+<script>
+particlesJS("particles-js",{
+particles:{
+number:{value:80},
+color:{value:["#ffffff","#7dd3fc","#c084fc"]},
+shape:{type:"circle"},
+opacity:{value:0.5,random:true},
+size:{value:2,random:true},
+move:{enable:true,speed:0.7}
+}
+});
+
+window.addEventListener("load",()=>{
+document.body.classList.add("loaded");
+});
+
+/* CURSOR */
+const cursor=document.querySelector(".cursor");
+const trail=document.querySelector(".cursor-trail");
+
+let mx=0,my=0,tx=0,ty=0;
+
+document.addEventListener("mousemove",e=>{
+mx=e.clientX;
+my=e.clientY;
+
+cursor.style.left=mx+"px";
+cursor.style.top=my+"px";
+});
+
+function animate(){
+tx += (mx-tx)*0.15;
+ty += (my-ty)*0.15;
+
+trail.style.left=tx+"px";
+trail.style.top=ty+"px";
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

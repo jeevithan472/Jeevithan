@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bluetooth Car Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#050814;
+color:#e5e7eb;
+cursor:none;
+
+opacity:0;
+transform:scale(1.01);
+transition:0.5s ease;
+}
+
+body.loaded{
+opacity:1;
+transform:scale(1);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 10%;
+margin:10px 10%;
+position:sticky;
+top:10px;
+z-index:1000;
+
+background:rgba(255,255,255,0.015);
+backdrop-filter:blur(35px);
+border:1px solid rgba(255,255,255,0.04);
+border-radius:16px;
+}
+
+nav a{
+color:#9ca3af;
+text-decoration:none;
+margin-left:18px;
+}
+
+nav a.active{
+color:white;
+border-bottom:2px solid #7dd3fc;
+}
+
+/* SECTION */
+section{
+padding:70px 10%;
+}
+
+/* TITLE */
+h1{
+margin-bottom:10px;
+}
+
+/* IMAGES */
+img{
+width:300px;
+margin:10px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:18px;
+border-radius:12px;
+margin-top:20px;
+white-space:pre-wrap;
+line-height:1.6;
+}
+
+/* CURSOR */
+.cursor{
+width:10px;
+height:10px;
+border-radius:50%;
+background:white;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 10px white,0 0 20px #7dd3fc;
+z-index:9999;
+}
+
+.cursor-trail{
+width:35px;
+height:35px;
+border-radius:50%;
+border:2px solid #7dd3fc;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+opacity:0.6;
+z-index:9998;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<!-- NAV -->
+<nav>
+<h1>Bluetooth Car</h1>
+<div>
+<a href="index.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html" class="active">Projects</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<section>
+
+<h1>Bluetooth Car Project</h1>
+
+<p>Arduino-based mobile controlled robot car using Bluetooth serial communication.</p>
+
+<!-- IMAGES -->
+<h2>Images</h2>
+<img src="images/922594a2-70d3-4f8c-885c-69eaf861c82b.jpg">
+<img src="images/9d647a95-bc88-40f8-8b25-ede555d26cc0.jpg">
+
+<!-- ARDUINO CODE -->
+<h2>Arduino Code</h2>
+
+<div class="card">
+char t;
+
+void setup() {
+pinMode(13, OUTPUT);
+pinMode(12, OUTPUT);
+pinMode(11, OUTPUT);
+pinMode(10, OUTPUT);
+pinMode(9, OUTPUT);
+Serial.begin(9600);
+}
+
+void loop() {
+if (Serial.available()) {
+  t = Serial.read();
+}
+
+if (t == 'F') {
+  digitalWrite(13, HIGH);
+  digitalWrite(11, HIGH);
+}
+else if (t == 'B') {
+  digitalWrite(12, HIGH);
+  digitalWrite(10, HIGH);
+}
+else if (t == 'L') {
+  digitalWrite(11, HIGH);
+}
+else if (t == 'R') {
+  digitalWrite(13, HIGH);
+}
+else if (t == 'W') {
+  digitalWrite(9, HIGH);
+}
+else if (t == 'w') {
+  digitalWrite(9, LOW);
+}
+else if (t == 'S') {
+  digitalWrite(13, LOW);
+  digitalWrite(12, LOW);
+  digitalWrite(11, LOW);
+  digitalWrite(10, LOW);
+}
+
+delay(100);
+}
+</div>
+
+<!-- DESCRIPTION -->
+<h2>Project Summary</h2>
+
+<div class="card">
+This Arduino Bluetooth Car is controlled using simple serial commands.
+
+How it works:
+The Arduino receives single characters from a Bluetooth module and controls motors and LED lights.
+
+Commands:
+F - Forward
+B - Backward
+L - Left
+R - Right
+S - Stop
+W - Light ON
+w - Light OFF
+
+Pin Mapping:
+Pin 13 - Right motor forward
+Pin 12 - Right motor backward
+Pin 11 - Left motor forward
+Pin 10 - Left motor backward
+Pin 9 - LED light
+
+Connection:
+Uses L298N motor driver with external battery and common ground.
+
+Bluetooth Module:
+HC-05 or HC-06 connected to RX/TX pins.
+
+Important:
+Remove Bluetooth module before uploading code.
+
+Improvement:
+Reset all motor pins properly in STOP to avoid motor lock.
+</div>
+
+</section>
+
+<script>
+window.addEventListener("load",()=>{
+document.body.classList.add("loaded");
+});
+
+const cursor=document.querySelector(".cursor");
+const trail=document.querySelector(".cursor-trail");
+
+let mx=0,my=0,tx=0,ty=0;
+
+document.addEventListener("mousemove",e=>{
+mx=e.clientX;
+my=e.clientY;
+
+cursor.style.left=mx+"px";
+cursor.style.top=my+"px";
+});
+
+function animate(){
+tx+=(mx-tx)*0.15;
+ty+=(my-ty)*0.15;
+
+trail.style.left=tx+"px";
+trail.style.top=ty+"px";
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

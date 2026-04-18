@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About | IoT Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#050814;
+color:#e5e7eb;
+cursor:none;
+opacity:1; /* ✅ FIX: prevent blank screen */
+transition:0.5s ease;
+}
+
+/* BACKGROUND */
+#particles-js{
+position:fixed;
+inset:0;
+z-index:-1;
+background: radial-gradient(circle,#0b1024,#050814,#02030a);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 10%;
+margin:10px 10%;
+position:sticky;
+top:10px;
+z-index:1000;
+
+background:rgba(255, 255, 255, 0.132);
+backdrop-filter:blur(35px);
+-webkit-backdrop-filter:blur(35px);
+
+border:1px solid rgba(255,255,255,0.04);
+border-radius:16px;
+}
+
+nav h1{
+font-size:16px;
+font-weight:600;
+}
+
+nav a{
+color:#9ca3af;
+text-decoration:none;
+margin-left:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:white;
+}
+
+nav a.active{
+color:white;
+border-bottom:2px solid #7dd3fc;
+padding-bottom:2px;
+}
+
+/* HERO */
+.hero{
+padding:120px 10% 60px;
+}
+
+.hero h2{
+font-size:42px;
+color:white;
+}
+
+.hero p{
+margin-top:10px;
+color:#9ca3af;
+max-width:600px;
+line-height:1.6;
+}
+
+/* ABOUT */
+section{
+padding:0 10% 60px;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+padding:18px;
+border-radius:12px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.05);
+margin-top:20px;
+}
+
+/* CURSOR */
+.cursor{
+width:10px;
+height:10px;
+border-radius:50%;
+background:white;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 10px white,0 0 20px #7dd3fc;
+z-index:9999;
+}
+
+.cursor-trail{
+width:35px;
+height:35px;
+border-radius:50%;
+border:2px solid #7dd3fc;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+opacity:0.6;
+z-index:9998;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<nav>
+<h1>Jeevithan</h1>
+<div>
+<a href="index.html" class="active">About</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+
+<div class="hero">
+<h2>IoT & Web Developer</h2>
+<p>
+Building smart automation systems and web development solutions.
+</p>
+</div>
+
+<section>
+<h2>About Me</h2>
+
+<div class="card">
+Hey, I'm Jeevithan  an IT student and IoT enthusiast who loves<br> building smart systems that work in the real world.
+
+I work with Arduino <br>and ESP8266 to create automation projects like smart irrigation <br>systems, WiFi-controlled devices, and more.
+
+For me, it's not just <br>about coding it's about creating useful technology<br> that solves real problems.
+
+I'm always learning, experimenting,<br> and improving my skills every day.
+</div>
+</section>
+
+<script>
+/* particles */
+particlesJS("particles-js", {
+particles:{
+number:{value:80},
+color:{value:["#ffffff","#7dd3fc","#c084fc"]},
+shape:{type:"circle"},
+opacity:{value:0.5,random:true},
+size:{value:2,random:true},
+move:{enable:true,speed:0.7}
+}
+});
+
+/* cursor */
+const cursor = document.querySelector(".cursor");
+const trail = document.querySelector(".cursor-trail");
+
+let mx=0,my=0,tx=0,ty=0;
+
+document.addEventListener("mousemove", e=>{
+mx = e.clientX;
+my = e.clientY;
+
+cursor.style.left = mx + "px";
+cursor.style.top = my + "px";
+});
+
+function animate(){
+tx += (mx - tx) * 0.15;
+ty += (my - ty) * 0.15;
+
+trail.style.left = tx + "px";
+trail.style.top = ty + "px";
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

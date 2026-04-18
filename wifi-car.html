@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WiFi Car Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#050814;
+color:#e5e7eb;
+cursor:none;
+
+opacity:0;
+transform:scale(1.01);
+transition:0.5s ease;
+}
+
+body.loaded{
+opacity:1;
+transform:scale(1);
+}
+
+/* NAV (APPLE GLASS) */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 10%;
+margin:10px 10%;
+position:sticky;
+top:10px;
+z-index:1000;
+
+background:rgba(255,255,255,0.015);
+backdrop-filter:blur(35px);
+border:1px solid rgba(255,255,255,0.04);
+border-radius:16px;
+}
+
+nav a{
+color:#9ca3af;
+text-decoration:none;
+margin-left:18px;
+}
+
+nav a.active{
+color:white;
+border-bottom:2px solid #7dd3fc;
+}
+
+/* SECTION */
+section{
+padding:70px 10%;
+}
+
+/* TITLE */
+h1{
+margin-bottom:10px;
+}
+
+/* IMAGES */
+img{
+width:300px;
+margin:10px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:18px;
+border-radius:12px;
+margin-top:20px;
+white-space:pre-wrap;
+line-height:1.6;
+}
+
+/* CURSOR */
+.cursor{
+width:10px;
+height:10px;
+border-radius:50%;
+background:white;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 10px white,0 0 20px #7dd3fc;
+z-index:9999;
+}
+
+.cursor-trail{
+width:35px;
+height:35px;
+border-radius:50%;
+border:2px solid #7dd3fc;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+opacity:0.6;
+z-index:9998;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<!-- NAV -->
+<nav>
+<h1>WiFi Car</h1>
+<div>
+<a href="index.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html" class="active">Projects</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<section>
+
+<h1>WiFi Controlled Car Project</h1>
+
+<p>ESP8266 based WiFi-controlled robot car using web browser commands.</p>
+
+<!-- IMAGES -->
+<h2>Images</h2>
+<img src="images/70d6dc82-74ef-4aa7-a7a0-ac53ddcfa1ff.jpg">
+<img src="images/5713130c-97d1-4779-adc5-ab2bd719bc90.jpg">
+
+<!-- ARDUINO CODE -->
+<h2>Arduino Code</h2>
+
+<div class="card">
+#include <ESP8266WiFi.h>
+#include <ESP8266WebServer.h>
+
+#define ENR D1
+#define ENL D2
+#define IN1 D5
+#define IN2 D6
+#define IN3 D7
+#define IN4 D8
+
+String command;
+int Speed = 450;
+
+ESP8266WebServer server(80);
+
+void setup() {
+pinMode(ENR, OUTPUT);
+pinMode(ENL, OUTPUT);
+pinMode(IN1, OUTPUT);
+pinMode(IN2, OUTPUT);
+pinMode(IN3, OUTPUT);
+pinMode(IN4, OUTPUT);
+
+WiFi.softAP("WifiCar", "Password");
+server.on("/", handleRoot);
+server.begin();
+}
+
+void loop() {
+server.handleClient();
+
+command = server.arg("State");
+
+if(command == "F") Forward();
+else if(command == "B") Reverse();
+else if(command == "L") Left();
+else if(command == "R") Right();
+else if(command == "S") Stop();
+}
+
+void Forward(){
+digitalWrite(IN1, LOW);
+digitalWrite(IN2, HIGH);
+digitalWrite(IN3, LOW);
+digitalWrite(IN4, HIGH);
+}
+
+void Reverse(){
+digitalWrite(IN1, HIGH);
+digitalWrite(IN2, LOW);
+digitalWrite(IN3, HIGH);
+digitalWrite(IN4, LOW);
+}
+
+void Left(){
+digitalWrite(IN1, LOW);
+digitalWrite(IN2, HIGH);
+digitalWrite(IN3, HIGH);
+digitalWrite(IN4, LOW);
+}
+
+void Right(){
+digitalWrite(IN1, HIGH);
+digitalWrite(IN2, LOW);
+digitalWrite(IN3, LOW);
+digitalWrite(IN4, HIGH);
+}
+
+void Stop(){
+digitalWrite(IN1, LOW);
+digitalWrite(IN2, LOW);
+digitalWrite(IN3, LOW);
+digitalWrite(IN4, LOW);
+}
+</div>
+
+<!-- DESCRIPTION -->
+<h2>Project Summary</h2>
+
+<div class="card">
+This WiFi Car uses ESP8266 as a web server to control a robot car.
+
+How it works:
+- ESP8266 creates its own WiFi network (Access Point)
+- You connect your phone to WiFi
+- Open browser and send commands
+
+Commands:
+F - Forward
+B - Backward
+L - Left
+R - Right
+S - Stop
+
+Motor Control:
+Uses L298N motor driver with 4 control pins
+
+Pin Mapping:
+D1, D2 - Enable motors
+D5, D6 - Right motor control
+D7, D8 - Left motor control
+
+Important:
+- Use external power for motors
+- Common ground required
+</div>
+
+</section>
+
+<script>
+window.addEventListener("load",()=>{
+document.body.classList.add("loaded");
+});
+
+const cursor=document.querySelector(".cursor");
+const trail=document.querySelector(".cursor-trail");
+
+let mx=0,my=0,tx=0,ty=0;
+
+document.addEventListener("mousemove",e=>{
+mx=e.clientX;
+my=e.clientY;
+
+cursor.style.left=mx+"px";
+cursor.style.top=my+"px";
+});
+
+function animate(){
+tx+=(mx-tx)*0.15;
+ty+=(my-ty)*0.15;
+
+trail.style.left=tx+"px";
+trail.style.top=ty+"px";
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* ================= RESET ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+html, body{
+height:100%;
+overflow-x:hidden;
+}
+
+/* ================= BODY ================= */
+body{
+background:#050814;
+color:#e5e7eb;
+cursor:none;
+
+/* Apple smooth transition */
+opacity:0;
+transform:scale(1.01);
+transition:0.5s ease;
+min-height:100vh;
+}
+
+body.loaded{
+opacity:1;
+transform:scale(1);
+}
+
+body.fade-out{
+opacity:0;
+transform:scale(0.99);
+}
+
+/* ================= BACKGROUND ================= */
+#particles-js{
+position:fixed;
+inset:0;
+z-index:-1;
+background: radial-gradient(circle,#0b1024,#050814,#02030a);
+}
+
+/* ================= NAV (ULTRA GLASS iPHONE STYLE) ================= */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 10%;
+margin:10px 10%;
+position:sticky;
+top:10px;
+z-index:1000;
+
+/* 🔥 MORE TRANSPARENT GLASS EFFECT */
+background:rgba(255, 255, 255, 0);  /* very transparent */
+backdrop-filter:blur(30px);
+-webkit-backdrop-filter:blur(30px);
+
+border:1px solid rgba(255,255,255,0.06);
+border-radius:16px;
+}
+
+nav h1{
+font-size:16px;
+font-weight:600;
+}
+
+nav a{
+color:#9ca3af6f;
+text-decoration:none;
+margin-left:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:white;
+}
+
+nav a.active{
+color:white;
+border-bottom:2px solid #7dd3fc;
+padding-bottom:2px;
+}
+
+/* ================= SECTIONS ================= */
+section{
+padding:60px 10% 40px;
+}
+
+/* ================= CARDS ================= */
+.card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:18px;
+border-radius:12px;
+margin-top:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:#7dd3fc;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+display:inline-block;
+padding:10px 16px;
+background:white;
+color:#050814;
+border-radius:8px;
+font-weight:600;
+text-decoration:none;
+margin-top:10px;
+}
+
+/* ================= IMAGES ================= */
+img{
+max-width:100%;
+width:300px;
+border-radius:10px;
+margin:10px;
+border:1px solid #333;
+}
+
+/* ================= CURSOR ================= */
+.cursor{
+width:10px;
+height:10px;
+border-radius:50%;
+background:white;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+box-shadow:0 0 10px white,0 0 20px #7dd3fc;
+z-index:9999;
+}
+
+.cursor-trail{
+width:35px;
+height:35px;
+border-radius:50%;
+border:2px solid #7dd3fc;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+opacity:0.6;
+z-index:9998;
+}
